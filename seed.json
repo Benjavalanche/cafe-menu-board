@@ -1,0 +1,382 @@
+{
+ "shopName": "Sunday Crumb",
+ "tagline": "Bakery and coffee",
+ "footerLeft": "Bread comes out of the oven at 8 and 11",
+ "footerRight": "Whole cakes by order: ask at the counter",
+ "announcement": "Pumpkin bread is back for the season",
+ "signupText": "Join our email list",
+ "settings": {
+  "soldOut": "strike",
+  "theme": "rose",
+  "accent": "",
+  "textSize": "auto",
+  "columns": "auto",
+  "showDesc": true,
+  "showDate": true,
+  "dollar": false,
+  "rotate": "none",
+  "margin": 0,
+  "announceOn": false,
+  "scheduleOn": false,
+  "offFrom": "18:00",
+  "offTo": "08:30",
+  "qrOnStart": true,
+  "qrNonce": 0,
+  "style": "cards",
+  "logo": "left",
+  "signupOn": false,
+  "signupUrl": "https://example.com/newsletter"
+ },
+ "categories": [
+  {
+   "id": "pastry",
+   "name": "Morning Pastries"
+  },
+  {
+   "id": "muffins",
+   "name": "Muffins & Scones"
+  },
+  {
+   "id": "cookies",
+   "name": "Cookies & Bars"
+  },
+  {
+   "id": "bread",
+   "name": "Breads"
+  },
+  {
+   "id": "savory",
+   "name": "Savory"
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee"
+  },
+  {
+   "id": "tea",
+   "name": "Tea & Cold Drinks"
+  },
+  {
+   "id": "cakes",
+   "name": "Whole Cakes · by order"
+  }
+ ],
+ "items": [
+  {
+   "id": "cinnamon",
+   "cat": "pastry",
+   "name": "Cinnamon Roll",
+   "price": "4.75",
+   "on": true,
+   "out": false,
+   "desc": "Brown butter glaze",
+   "badge": "fav"
+  },
+  {
+   "id": "morningbun",
+   "cat": "pastry",
+   "name": "Orange Morning Bun",
+   "price": "4.95",
+   "on": true,
+   "out": false,
+   "desc": "Orange zest, cardamom sugar"
+  },
+  {
+   "id": "knot",
+   "cat": "pastry",
+   "name": "Cardamom Knot",
+   "price": "4.50",
+   "on": true,
+   "out": false
+  },
+  {
+   "id": "cheesedanish",
+   "cat": "pastry",
+   "name": "Cream Cheese Danish",
+   "price": "5.25",
+   "on": true,
+   "out": false,
+   "desc": "Lemon cream cheese, berry jam"
+  },
+  {
+   "id": "pumpkinroll",
+   "cat": "pastry",
+   "name": "Pumpkin Spice Roll",
+   "price": "5.25",
+   "on": true,
+   "out": false,
+   "desc": "Maple cream cheese icing",
+   "badge": "season"
+  },
+  {
+   "id": "biscuit",
+   "cat": "pastry",
+   "name": "Buttermilk Biscuit",
+   "price": "3.75",
+   "on": true,
+   "out": false,
+   "desc": "With honey butter"
+  },
+  {
+   "id": "blueberry",
+   "cat": "muffins",
+   "name": "Blueberry Muffin",
+   "price": "3.95",
+   "on": true,
+   "out": false,
+   "desc": "Crumb top"
+  },
+  {
+   "id": "morningglory",
+   "cat": "muffins",
+   "name": "Morning Glory Muffin",
+   "price": "3.95",
+   "on": true,
+   "out": false,
+   "desc": "Carrot, apple, walnut"
+  },
+  {
+   "id": "scone",
+   "cat": "muffins",
+   "name": "Lemon Blueberry Scone",
+   "price": "4.25",
+   "on": true,
+   "out": false
+  },
+  {
+   "id": "chedscone",
+   "cat": "muffins",
+   "name": "Cheddar Chive Scone",
+   "price": "4.50",
+   "on": true,
+   "out": false,
+   "desc": "Sharp cheddar, black pepper",
+   "badge": "new"
+  },
+  {
+   "id": "bananabread",
+   "cat": "muffins",
+   "name": "Banana Bread",
+   "price": "3.75",
+   "on": true,
+   "out": false,
+   "desc": "By the slice"
+  },
+  {
+   "id": "ccc",
+   "cat": "cookies",
+   "name": "Brown Butter Chocolate Chip",
+   "price": "3.25",
+   "on": true,
+   "out": false,
+   "desc": "Flaky sea salt",
+   "badge": "fav"
+  },
+  {
+   "id": "oatmeal",
+   "cat": "cookies",
+   "name": "Oatmeal Cranberry",
+   "price": "3.00",
+   "on": true,
+   "out": false
+  },
+  {
+   "id": "brownie",
+   "cat": "cookies",
+   "name": "Fudge Brownie",
+   "price": "3.95",
+   "on": true,
+   "out": false
+  },
+  {
+   "id": "lemonbar",
+   "cat": "cookies",
+   "name": "Lemon Bar",
+   "price": "3.75",
+   "on": true,
+   "out": false
+  },
+  {
+   "id": "snicker",
+   "cat": "cookies",
+   "name": "Snickerdoodle",
+   "price": "3.00",
+   "on": false,
+   "out": false
+  },
+  {
+   "id": "sourdough",
+   "cat": "bread",
+   "name": "Country Sourdough",
+   "price": "9.00",
+   "on": true,
+   "out": false,
+   "desc": "Whole loaf"
+  },
+  {
+   "id": "seeded",
+   "cat": "bread",
+   "name": "Seeded Rye",
+   "price": "10.00",
+   "on": true,
+   "out": false,
+   "desc": "Whole loaf"
+  },
+  {
+   "id": "focaccia",
+   "cat": "bread",
+   "name": "Rosemary Focaccia",
+   "price": "7.50",
+   "on": true,
+   "out": false,
+   "desc": "Half sheet",
+   "badge": "new"
+  },
+  {
+   "id": "eggbread",
+   "cat": "bread",
+   "name": "Braided Egg Bread",
+   "price": "9.50",
+   "on": false,
+   "out": false,
+   "desc": "Weekends only"
+  },
+  {
+   "id": "quiche",
+   "cat": "savory",
+   "name": "Spinach & Feta Quiche",
+   "price": "7.50",
+   "on": true,
+   "out": false,
+   "desc": "By the slice"
+  },
+  {
+   "id": "handpie",
+   "cat": "savory",
+   "name": "Mushroom Hand Pie",
+   "price": "6.75",
+   "on": true,
+   "out": false
+  },
+  {
+   "id": "eggsando",
+   "cat": "savory",
+   "name": "Egg & Cheese Biscuit",
+   "price": "8.25",
+   "on": true,
+   "out": false
+  },
+  {
+   "id": "toast",
+   "cat": "savory",
+   "name": "Avocado Toast",
+   "price": "9.50",
+   "on": true,
+   "out": false,
+   "desc": "Sourdough, chili crunch"
+  },
+  {
+   "id": "drip",
+   "cat": "coffee",
+   "name": "Drip Coffee",
+   "price": "3.25",
+   "on": true,
+   "out": false,
+   "desc": "House blend"
+  },
+  {
+   "id": "latte",
+   "cat": "coffee",
+   "name": "Latte",
+   "price": "5.25",
+   "on": true,
+   "out": false,
+   "desc": "Oat or almond milk +0.75"
+  },
+  {
+   "id": "cortado",
+   "cat": "coffee",
+   "name": "Cortado",
+   "price": "4.50",
+   "on": true,
+   "out": false
+  },
+  {
+   "id": "mocha",
+   "cat": "coffee",
+   "name": "Mocha",
+   "price": "5.75",
+   "on": true,
+   "out": false
+  },
+  {
+   "id": "coldbrew",
+   "cat": "coffee",
+   "name": "Cold Brew",
+   "price": "4.75",
+   "on": true,
+   "out": false,
+   "desc": "Steeped 18 hours"
+  },
+  {
+   "id": "chai",
+   "cat": "tea",
+   "name": "Spiced Chai",
+   "price": "5.00",
+   "on": true,
+   "out": false,
+   "desc": "Made in house"
+  },
+  {
+   "id": "hottea",
+   "cat": "tea",
+   "name": "Loose Leaf Tea",
+   "price": "3.50",
+   "on": true,
+   "out": false
+  },
+  {
+   "id": "lemonade",
+   "cat": "tea",
+   "name": "Fresh Lemonade",
+   "price": "4.25",
+   "on": true,
+   "out": false
+  },
+  {
+   "id": "icedtea",
+   "cat": "tea",
+   "name": "Iced Black Tea",
+   "price": "3.75",
+   "on": true,
+   "out": false
+  },
+  {
+   "id": "choccake",
+   "cat": "cakes",
+   "name": "Chocolate Layer Cake",
+   "price": "48.00",
+   "on": false,
+   "out": false,
+   "desc": "8 inch, serves 12"
+  },
+  {
+   "id": "carrotcake",
+   "cat": "cakes",
+   "name": "Carrot Cake",
+   "price": "46.00",
+   "on": false,
+   "out": false,
+   "desc": "8 inch, cream cheese frosting"
+  },
+  {
+   "id": "lemoncake",
+   "cat": "cakes",
+   "name": "Lemon Olive Oil Cake",
+   "price": "38.00",
+   "on": false,
+   "out": false,
+   "desc": "Loaf, serves 8"
+  }
+ ]
+}
