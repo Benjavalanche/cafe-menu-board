@@ -1,0 +1,82 @@
+#!/bin/sh
+# menu-kiosk: run the Sunday Crumb menu board on this Pi.
+#   Kiosk mode (starts by itself at every boot):   menu-kiosk on  |  menu-kiosk off
+#   Manual (just this time, nothing at boot):      menu-kiosk start  |  menu-kiosk stop
+#   menu-kiosk status      what's running, the phone address and a QR code
+#   menu-kiosk uninstall   remove everything, including the saved menu
+APP_DIR=/opt/menu-board
+. "$APP_DIR/pi/kiosk.conf" 2>/dev/null
+RUN_USER=${RUN_USER:-pi}
+AUTOSTART="$(getent passwd "$RUN_USER" | cut -d: -f6)/.config/autostart/menu-board-kiosk.desktop"
+
+case "$1" in
+  on|off)
+    if [ "$(id -u)" -ne 0 ]; then exec sudo "$0" "$@"; fi
+    sh "$APP_DIR/pi/kiosk-$1.sh"
+    [ "$1" = on ] && python3 "$APP_DIR/pi/status.py"
+    ;;
+
+  start)
+    if [ -f "$AUTOSTART" ]; then
+      echo "Kiosk mode is on, so the menu already starts by itself. (menu-kiosk off turns kiosk mode off.)"
+      python3 "$APP_DIR/pi/status.py"
+      exit 0
+    fi
+    echo "==> Starting the menu server for now (it won't start again after a reboot)"
+    sudo systemctl start menu-board.service || exit 1
+    python3 "$APP_DIR/wait_for_server.py"
+    python3 "$APP_DIR/pi/status.py"
+    if [ -n "$DISPLAY" ] || [ -n "$WAYLAND_DISPLAY" ]; then
+      printf '  Press Enter to show the menu full screen on this Pi (Alt+F4 closes it), or Ctrl+C to skip. '
+      read -r _
+      if [ "$(id -u)" -eq 0 ] && [ -n "$SUDO_USER" ]; then
+        sudo -u "$SUDO_USER" env DISPLAY="$DISPLAY" WAYLAND_DISPLAY="$WAYLAND_DISPLAY" \
+          XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" nohup sh "$APP_DIR/pi/kiosk-browser.sh" --once >/dev/null 2>&1 &
+      else
+        nohup sh "$APP_DIR/pi/kiosk-browser.sh" --once >/dev/null 2>&1 &
+      fi
+      echo ""
+      echo "  Menu opening (can take up to a minute on a Pi 3). Stop everything with: menu-kiosk stop"
+    else
+      echo "  No screen here (SSH?). Open the TV page on the Pi's own desktop, or run menu-kiosk start there."
+      echo "  Stop it with: menu-kiosk stop"
+    fi
+    ;;
+
+  stop)
+    if [ -f "$AUTOSTART" ]; then
+      echo "Kiosk mode is on. To stop it and keep it from starting at boot: menu-kiosk off"
+      exit 0
+    fi
+    pkill -f "$APP_DIR/pi/kiosk-browser.sh" 2>/dev/null
+    pkill -f "menu-board-browser" 2>/dev/null
+    sudo systemctl stop menu-board.service
+    echo "Stopped. Nothing of the menu is running now."
+    ;;
+
+  status|qr)
+    python3 "$APP_DIR/pi/status.py"
+    ;;
+
+  uninstall)
+    if [ "$(id -u)" -ne 0 ]; then exec sudo "$0" "$@"; fi
+    sh "$APP_DIR/pi/kiosk-off.sh" >/dev/null 2>&1
+    rm -f /etc/systemd/system/menu-board.service
+    systemctl daemon-reload
+    rm -rf "$APP_DIR"
+    rm -f /usr/local/bin/menu-kiosk
+    echo "Menu board removed, including the saved menu. Nothing of it is left on this Pi."
+    echo "To install again: cd into the unzipped menu-board folder and run  sudo sh pi/install.sh"
+    ;;
+
+  *)
+    echo "Usage:"
+    echo "  menu-kiosk on         kiosk mode: menu full screen at every boot"
+    echo "  menu-kiosk off        turn kiosk mode off (stops the menu)"
+    echo "  menu-kiosk start      run the menu now, just this time"
+    echo "  menu-kiosk stop       stop the menu you started by hand"
+    echo "  menu-kiosk status     what's running, phone address and QR code"
+    echo "  menu-kiosk uninstall  remove everything, including the saved menu"
+    exit 1
+    ;;
+esac
