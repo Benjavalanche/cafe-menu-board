@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF9FA">
+<title>Menu board Wi-Fi setup</title>
+<link rel="stylesheet" href="/fonts.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FFF9FA; color: #4A2530; font-family: 'Jost', 'Segoe UI', system-ui, sans-serif; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 20px 16px 60px; }
+  .kicker { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8A3D58; }
+  h1 { margin: 4px 0 6px; font-family: 'Playfair Display', Georgia, serif; font-size: 28px; }
+  p { line-height: 1.45; }
+  .hint { font-size: 14px; color: #6E4651; }
+  .card { background: #fff; border: 1px solid #F0D5DD; border-radius: 14px; padding: 14px; margin-top: 14px; }
+  .net { width: 100%; display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 14px; border: 1px solid #F0C9D3; border-radius: 12px; background: #fff; color: #4A2530; font: 500 16px 'Jost', sans-serif; margin-top: 8px; text-align: left; }
+  .net[aria-pressed="true"] { background: #4A2530; color: #fff; border-color: #4A2530; }
+  .net small { font-weight: 400; opacity: .8; }
+  label { display: block; font-size: 13px; font-weight: 500; color: #6E4651; margin-top: 12px; }
+  input[type=text], input[type=password] { width: 100%; height: 48px; margin-top: 6px; border: 1px solid #E5C6D0; border-radius: 10px; padding: 0 12px; font: 17px 'Jost', sans-serif; color: #4A2530; }
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 14px; }
+  .row input { width: 20px; height: 20px; accent-color: #A8405F; }
+  .btn { width: 100%; min-height: 52px; margin-top: 14px; border: 0; border-radius: 12px; background: #A8405F; color: #fff; font: 600 17px 'Jost', sans-serif; }
+  .btn.ghost { background: #fff; color: #4A2530; border: 1px solid #D9A3B4; font-weight: 500; }
+  .error { background: #FBE9EC; color: #8E1F35; border-radius: 12px; padding: 12px 14px; margin-top: 14px; font-size: 15px; }
+  .done { text-align: center; padding: 20px 6px; }
+  .done .big { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; margin: 10px 0; }
+  a { color: #A8405F; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Menu board</div>
+  <h1>Connect to Wi-Fi</h1>
+  <div id="view"><p class="hint">Loading…</p></div>
+</div>
+<script>
+(function () {
+  var view = document.getElementById('view');
+  var net = null, chosen = '', sent = false;
+
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      var v = attrs[k];
+      if (k === 'text') e.textContent = v;
+      else if (k === 'class') e.className = v;
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+      else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+    });
+    (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return e;
+  }
+
+  function post(body) {
+    var pin = '';
+    try { pin = localStorage.getItem('menu-board-pin') || ''; } catch (e) {}
+    return fetch('/api/net', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Menu-Pin': pin }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) {
+        if (r.status === 403) { var p = prompt('Enter the menu board PIN'); if (p) { try { localStorage.setItem('menu-board-pin', p.trim()); } catch (e) {} return post(body); } }
+        return j;
+      }); })
+      .catch(function () { return { ok: true, lost: true }; });
+  }
+
+  function sentScreen(ssid) {
+    view.innerHTML = '';
+    view.appendChild(el('div', { class: 'card done' }, [
+      el('div', { class: 'big', text: 'Joining ' + ssid + '…' }),
+      el('p', { text: 'Your phone will lose this setup connection in a moment. That is normal.' }),
+      el('p', { class: 'hint', text: 'Now look at the TV. If it worked, the TV shows a new QR code: switch your phone back to the "' + ssid + '" Wi-Fi and scan it. If the password was wrong, the TV says so and the setup network comes back.' })
+    ]));
+  }
+
+  function render() {
+    if (sent) return;
+    view.innerHTML = '';
+    if (!net) { view.appendChild(el('p', { class: 'hint', text: 'Loading…' })); return; }
+    if (!net.managed) {
+      view.appendChild(el('p', { text: 'This computer manages its own Wi-Fi. Use its normal network settings.' }));
+      view.appendChild(el('a', { href: '/control', text: 'Open the menu controls' }));
+      return;
+    }
+    if (net.mode === 'online') {
+      view.appendChild(el('div', { class: 'card done' }, [
+        el('div', { class: 'big', text: 'Connected' + (net.ssid ? ' to ' + net.ssid : '') }),
+        el('p', { class: 'hint', text: 'Put your phone on the same Wi-Fi, then use the QR code on the TV.' }),
+        el('a', { href: '/control', text: 'Open the menu controls' })
+      ]));
+      return;
+    }
+    if (net.mode === 'connecting') { sentScreen(net.joining || 'Wi-Fi'); return; }
+
+    view.appendChild(el('p', { class: 'hint', text: 'Choose the shop Wi-Fi the menu board should use. Pick the same network the phones at the counter use.' }));
+    if (net.error) view.appendChild(el('div', { class: 'error', text: net.error }));
+
+    var list = el('div', { class: 'card' }, [el('div', { class: 'kicker', text: 'Nearby networks' })]);
+    (net.networks || []).forEach(function (n) {
+      list.appendChild(el('button', { type: 'button', class: 'net', 'aria-pressed': String(chosen === n.ssid), onclick: function () { chosen = n.ssid; render(); var pw = document.getElementById('pw'); if (pw) pw.focus(); } }, [
+        el('span', { text: n.ssid }),
+        el('small', { text: (n.secure ? 'locked · ' : 'open · ') + n.signal + '%' })
+      ]));
+    });
+    if (!(net.networks || []).length) list.appendChild(el('p', { class: 'hint', text: 'No networks found yet. Tap "Look again", or type the name below.' }));
+    list.appendChild(el('button', { type: 'button', class: 'btn ghost', text: 'Look again', onclick: function () {
+      post({ action: 'scan' }); list.lastChild.textContent = 'Looking… your phone may briefly disconnect. Reopen this page if it does.';
+    } }));
+    view.appendChild(list);
+
+    var nameIn = el('input', { type: 'text', id: 'ssid', value: chosen, autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' });
+    var pwIn = el('input', { type: 'password', id: 'pw', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false' });
+    var show = el('input', { type: 'checkbox', id: 'show', onchange: function () { pwIn.type = show.checked ? 'text' : 'password'; } });
+    view.appendChild(el('div', { class: 'card' }, [
+      el('label', { for: 'ssid', text: 'Network name' }), nameIn,
+      el('label', { for: 'pw', text: 'Wi-Fi password' }), pwIn,
+      el('div', { class: 'row' }, [show, el('label', { for: 'show', text: 'Show password', style: 'margin:0' })]),
+      el('button', { type: 'button', class: 'btn', text: 'Connect', onclick: function () {
+        var ssid = nameIn.value.trim();
+        if (!ssid) { alert('Choose or type the network name.'); return; }
+        sent = true;
+        sentScreen(ssid);
+        post({ action: 'connect', ssid: ssid, password: pwIn.value });
+      } })
+    ]));
+    view.appendChild(el('p', { class: 'hint', text: 'Prefer a cable? Plug an Ethernet cable into the board and it connects by itself.' }));
+    view.appendChild(el('p', { class: 'hint' }, ['You can also run the menu from this setup network for now: ', el('a', { href: '/control', text: 'open the controls' }), '.']));
+  }
+
+  var es = new EventSource('/api/events');
+  es.onmessage = function (ev) {
+    try {
+      var d = JSON.parse(ev.data);
+      var keepTyping = document.activeElement && document.activeElement.tagName === 'INPUT';
+      net = d.net;
+      if (!keepTyping) render();
+    } catch (e) {}
+  };
+})();
+</script>
+</body>
+</html>

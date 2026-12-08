@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu board user guide · Sunday Crumb</title>
+<style>
+  :root { --ink: #4A2530; --muted: #6E4651; --accent: #A8405F; --soft: #F8E1E7; --card: #FFF7F8; --rule: #E8C9D2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FFFCFD; color: var(--ink); font: 17px/1.55 'Jost', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 80px; }
+  header { border-bottom: 2px solid #C9A86A; padding-bottom: 18px; margin-bottom: 8px; }
+  .kicker { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8A3D58; }
+  h1 { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 40px; line-height: 1.1; margin: 6px 0 8px; }
+  h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 27px; margin: 40px 0 10px; color: var(--accent); }
+  h3 { font-size: 18px; margin: 22px 0 6px; }
+  p, li { max-width: 68ch; }
+  ol, ul { padding-left: 1.3em; }
+  li { margin: 6px 0; }
+  .lead { font-size: 19px; color: var(--muted); }
+  nav.toc { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 14px 18px; margin: 22px 0; }
+  nav.toc ol { margin: 6px 0 0; columns: 2; column-gap: 28px; }
+  nav.toc a { color: var(--ink); }
+  .tip, .warn { border-radius: 12px; padding: 12px 16px; margin: 14px 0; }
+  .tip { background: var(--soft); }
+  .warn { background: #FBE9EC; color: #7E1E33; }
+  .tip b, .warn b { display: block; margin-bottom: 2px; }
+  kbd, code { background: var(--soft); border-radius: 6px; padding: 1px 6px; font-size: .92em; font-family: ui-monospace, Consolas, monospace; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 16px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--rule); }
+  th { background: var(--card); font-weight: 600; }
+  a { color: var(--accent); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .tabs span { background: var(--ink); color: #fff; border-radius: 999px; padding: 2px 14px; font-size: 15px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule); padding-top: 12px; }
+  @media print { body { font-size: 12pt; } nav.toc, .noprint { display: none; } h2 { break-after: avoid; } .tip, .warn, table { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Sunday Crumb · Menu board</div>
+  <h1>User guide</h1>
+  <p class="lead">The TV over the counter shows today's menu. You change it from your phone: mark things sold out with one tap, choose what's in the case each morning, and update prices whenever you like.</p>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#start">Getting started</a></li>
+    <li><a href="#daily">Every day</a></li>
+    <li><a href="#items">Changing items and prices</a></li>
+    <li><a href="#look">How the TV looks</a></li>
+    <li><a href="#pin">The PIN</a></li>
+    <li><a href="#wifi">Wi-Fi</a></li>
+    <li><a href="#backup">Backups</a></li>
+    <li><a href="#trouble">If something's wrong</a></li>
+    <li><a href="#setup">For whoever installs it</a></li>
+  </ol>
+</nav>
+
+<h2 id="start">1. Getting started</h2>
+<ol>
+  <li><b>Put your phone on the shop Wi-Fi.</b> The phone must be on the same Wi-Fi as the menu board. A guest network or cellular data won't work.</li>
+  <li><b>Scan the QR code on the TV</b> with your phone's camera. The TV shows it for 90 seconds after it turns on. To show it again, ask someone who already has the controls to tap Settings › Show QR code on the TV.</li>
+  <li><b>Enter the PIN.</b> The starting PIN is <b>2468</b>. Your phone remembers it, so you only type it once.</li>
+  <li><b>Add it to your home screen</b> so it opens like an app. iPhone: Share button › Add to Home Screen. Android (Chrome): ⋮ menu › Add to Home screen.</li>
+</ol>
+<div class="warn"><b>Change the PIN on day one.</b> 2468 is the same in every copy of this app, so it's easy to guess. Go to Settings › Security › Change the PIN, and tell your staff the new one.</div>
+<p>The controls have four tabs:</p>
+<div class="tabs"><span>Service</span><span>Today</span><span>Items</span><span>Settings</span></div>
+
+<h2 id="daily">2. Every day</h2>
+<h3>In the morning: Today</h3>
+<p>Tick everything that's in the case. Untick what you didn't make today. The TV changes as you tap.</p>
+<ul>
+  <li><b>Bring back sold-out</b> puts every sold-out item back on (this also happens by itself at midnight).</li>
+  <li><b>Everything on</b> and <b>Clear all</b> are shortcuts for big changes.</li>
+</ul>
+<h3>During service: Service</h3>
+<p>Tap an item when it runs out. It turns grey on your phone and the TV crosses it out with <i>Sold out</i> (or hides it, if you prefer; see Settings). Tap it again if more come out of the oven.</p>
+<p><b>Only a few left?</b> Switch the buttons at the top to <b>Tap = few left</b>, then tap the item. The TV adds a small "Almost gone" tag (you can change the wording). Switch back to <b>Tap = sold out</b> when they're gone.</p>
+<div class="tip"><b>Tapped the wrong one?</b> Tap <b>Undo</b> at the bottom of the screen within 5 seconds, or just tap the item again.</div>
+<h3>At closing</h3>
+<p>Nothing to do. Sold-out and few-left items reset automatically at midnight. If you set a screen schedule, the TV goes dark after hours by itself.</p>
+
+<h2 id="items">3. Changing items and prices: Items</h2>
+<ul>
+  <li><b>Change a price or name:</b> tap the box, type, then tap anywhere outside the box. It saves and the TV updates.</li>
+  <li><b>Description:</b> the small box under each name adds a short line on the TV, for example "Mushroom or spinach". Leave it empty for none.</li>
+  <li><b>Label:</b> add a small <i>New</i>, <i>Favorite</i> or <i>Seasonal</i> tag next to an item.</li>
+  <li><b>Kosher mark:</b> show a small D (dairy) or P (parve) next to an item.</li>
+  <li><b>Allergens &amp; vegan:</b> tap the dashed button under an item and choose gluten, milk, eggs, tree nuts, peanuts, soy, sesame, fish or vegan. Small symbols appear next to the name (once allergens are turned on in Settings).</li>
+  <li><b>Section hours:</b> under each section's name you can set times, for example Lunch from 11:00 to 15:00. Outside those hours the section disappears from the TV by itself. "All day" removes the times.</li>
+  <li><b>Order:</b> the ↑ ↓ arrows move items within their section, and sections up and down the menu.</li>
+  <li><b>Add an item:</b> use the box at the top: name, section, price, then Add. New items appear on the TV right away.</li>
+  <li><b>Delete:</b> tap ×, then tap "Delete?" to confirm. To hide something only for today, untick it in Today instead.</li>
+  <li><b>Sections:</b> rename them in the shaded box at the top of each section, or add a new one (for example "Holiday specials") at the bottom of the page. A section can only be deleted once it's empty.</li>
+</ul>
+<div class="tip"><b>Special orders.</b> Grand tarts, entremets and seasonal loaves are already in the list but switched off. Turn them on in Today whenever you want them on the board.</div>
+
+<h2 id="look">4. How the TV looks: Settings</h2>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td>Look</td><td>Seven color themes (Rose, Blush, Ivory, Noir, Midnight, Chalk, White) and three layouts: <b>Cards</b> (soft boxes), <b>Classic</b> (centered, lines between columns), <b>Bistro</b> (clean lists, bold prices). Accent color changes titles and highlights.</td></tr>
+  <tr><td>Text size</td><td>Small, Medium, Large or Biggest. The menu always shrinks if needed so nothing gets cut off.</td></tr>
+  <tr><td>Columns</td><td>Auto picks the number of columns that gives the biggest text. Or choose 2 to 5.</td></tr>
+  <tr><td>Sold-out items</td><td>Cross out or hide them completely.</td></tr>
+  <tr><td>Wording on the TV</td><td>What the TV says next to a sold-out item (<i>Sold out</i>, <i>Gone for today</i> or your own words) and next to an item with only a few left (<i>Almost gone</i>, <i>Last few</i>…). Also: show prices as 5.00, or as 5 (prices with cents like 7.50 stay as they are).</td></tr>
+  <tr><td>Kosher</td><td>A kosher line under the date (wording editable), and D/P marks next to items. When any item has a mark, the TV explains "D = dairy · P = parve".</td></tr>
+  <tr><td>Allergens</td><td>Off until you turn it on. Shows small allergen and vegan symbols next to items, with a short key at the bottom of the TV listing only the symbols in use, plus a note such as "Please ask us about allergens." Double-check every item: guests may rely on it.</td></tr>
+  <tr><td>Message screen</td><td>Shows a full-screen message with the logo instead of the menu, for example "Closed for Thanksgiving. See you Friday!". Turn it off to bring the menu back.</td></tr>
+  <tr><td>Show descriptions, date, $</td><td>Turn the small description lines, today's date, and dollar signs on or off.</td></tr>
+  <tr><td>Fit the screen</td><td>If the TV hangs sideways, choose Tall. If the edges are cut off, add some edge margin.</td></tr>
+  <tr><td>Logo</td><td>Top left, top right or off. You can upload a different logo (a square PNG with a see-through background looks best).</td></tr>
+  <tr><td>Email sign-up QR code</td><td>A small code in the bottom corner that opens the email sign-up page. You can change the words next to it and the link.</td></tr>
+  <tr><td>Words on the screen</td><td>Shop name, the line under it, the two bottom lines, and an announcement banner (for example "Order your holiday bûche at the counter") you can switch on and off.</td></tr>
+  <tr><td>Screen schedule</td><td>Blanks the screen after hours, for example 6:00 pm to 8:30 am.</td></tr>
+</table>
+
+<h2 id="pin">5. The PIN</h2>
+<ul>
+  <li>The starting PIN is <b>2468</b>. Please change it: Settings › Security.</li>
+  <li><b>Every change</b> (the normal setting): each phone needs the PIN once before it can change anything, even sold-out taps. Phones remember it.</li>
+  <li><b>Prices &amp; settings only</b>: anyone on the shop Wi-Fi can tap sold-out and choose today's lineup; only prices, items and settings need the PIN.</li>
+  <li>After 5 wrong tries, that phone has to wait 5 minutes.</li>
+  <li>Forgot the PIN? Whoever installed the board can reset it on the menu computer (see section 9).</li>
+</ul>
+<div class="tip"><b>Keep customers off the controls.</b> If customers use the same Wi-Fi as the board, keep the PIN on "Every change". Even better, put the board on a staff-only Wi-Fi.</div>
+
+<h2 id="wifi">6. Wi-Fi</h2>
+<p>This section is for the small computer behind the TV. If the menu runs on a Windows PC, the PC's normal Wi-Fi settings apply instead.</p>
+<h3>First time, or a new Wi-Fi</h3>
+<ol>
+  <li>If the board isn't on Wi-Fi, the TV shows a welcome screen with two QR codes.</li>
+  <li>Scan the first one to join the board's own setup Wi-Fi (its name and password are on the screen).</li>
+  <li>Scan the second one, pick the shop's Wi-Fi, type its password and tap Connect. Your phone disconnects from the setup Wi-Fi; that's expected.</li>
+  <li>Watch the TV. It says "Connected to …" and shows a new QR code. Put your phone back on the shop Wi-Fi and scan it. If the password was wrong, the TV says so; try again from step 2.</li>
+</ol>
+<h3>If the Wi-Fi goes down</h3>
+<p>The menu stays on the TV. After 3 minutes, a small card appears in the corner explaining how to reach the board through its setup Wi-Fi. The board keeps trying the shop Wi-Fi every 10 minutes and the card disappears once it's back.</p>
+<h3>New Wi-Fi name or password</h3>
+<p>Settings › Wi-Fi › Change Wi-Fi network, then follow the steps on the TV.</p>
+
+<h2 id="backup">7. Backups</h2>
+<ul>
+  <li>The menu saves the moment you change anything, and survives power cuts and restarts.</li>
+  <li>The board also keeps a copy every day for two weeks, and uses it automatically if the menu file is ever damaged.</li>
+  <li>For an extra copy, tap Settings › Backup › <b>Download menu backup</b> now and then. <b>Restore from file</b> puts a downloaded copy back.</li>
+  <li><b>Reset to sample menu</b> (Settings › Start over) replaces everything with the original starting menu. You rarely want this.</li>
+</ul>
+
+<h2 id="trouble">8. If something's wrong</h2>
+<table>
+  <tr><th>What you see</th><th>What to do</th></tr>
+  <tr><td>The phone page won't open</td><td>Check the phone is on the shop Wi-Fi, not a guest network or cellular. Then scan the QR code on the TV again (the address can change if the router restarts).</td></tr>
+  <tr><td>The dot at the top says "Reconnecting"</td><td>The phone lost touch with the board. Wait a few seconds; if it stays, check the phone's Wi-Fi and make sure the board is plugged in.</td></tr>
+  <tr><td>It keeps asking for the PIN</td><td>Someone may have changed it. Ask the owner for the new one.</td></tr>
+  <tr><td>"Too many wrong PINs"</td><td>Wait 5 minutes, then try again.</td></tr>
+  <tr><td>The TV is black</td><td>Check the screen schedule (Settings › Screen schedule), the TV input, and that the board's power light is on. Unplugging the board for 10 seconds and plugging it back in is always safe.</td></tr>
+  <tr><td>The TV shows a Wi-Fi welcome screen</td><td>The board isn't on Wi-Fi. Follow the steps on screen (section 6).</td></tr>
+  <tr><td>Text is too small or cut off at the edges</td><td>Settings › Text size, Columns, or Edge margin. Turning off some items in Today also makes the text bigger.</td></tr>
+  <tr><td>A price is wrong on the TV</td><td>Fix it in Items. Remember to tap outside the box so it saves.</td></tr>
+</table>
+
+<h2 id="setup">9. For whoever installs it</h2>
+<h3>On a Windows PC</h3>
+<ol>
+  <li>Install Python from python.org (tick "Add python.exe to PATH").</li>
+  <li>Unzip the menu board folder and double-click <code>start-windows.bat</code>. Keep that window open; it shows the phone address, a QR code and the PIN status.</li>
+  <li>If Windows Firewall asks about Python, allow Private networks.</li>
+  <li>Show <code>http://localhost:8080/tv</code> on the TV: cast the Chrome tab to a Chromecast, extend the screen to a Roku (Windows + K), or use <code>start-tv-windows.bat</code> on a PC plugged into the TV.</li>
+</ol>
+<h3>On a small Linux board (Orange Pi, Raspberry Pi)</h3>
+<ol>
+  <li>Flash a Debian-based system (for example Armbian minimal), boot it on the TV with a keyboard, and get it online (cable, or <code>sudo nmtui</code>).</li>
+  <li>Copy the menu board folder to it, then run <code>sudo sh linux/install.sh</code> and reboot.</li>
+  <li>The menu fills the TV at every boot. Wi-Fi setup, recovery and updates are automatic from then on.</li>
+</ol>
+<h3>Resetting a forgotten PIN</h3>
+<ul>
+  <li>Windows: double-click <code>set-pin.bat</code>.</li>
+  <li>Linux board: <code>sudo -u &lt;user&gt; python3 /opt/menu-board/server.py --set-pin 1234</code> (with a keyboard on the board, Ctrl+Alt+F2 gives you a login).</li>
+</ul>
+<p>The README file in the menu board folder has the full details, including updates, logs and making a spare SD card.</p>
+
+<footer>Menu board version 2.5 · This guide is also on the board at <code>/guide</code>, and in Settings › Help on the phone.</footer>
+</div>
+</body>
+</html>

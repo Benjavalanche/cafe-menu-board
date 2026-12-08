@@ -1,0 +1,4 @@
+/* Bundled fonts (SIL Open Font License, see fonts/OFL-*.txt). Works offline. */
+@font-face { font-family: 'Playfair Display'; src: url('/fonts/PlayfairDisplay.ttf') format('truetype'); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Playfair Display'; src: url('/fonts/PlayfairDisplay-Italic.ttf') format('truetype'); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('/fonts/Jost.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }

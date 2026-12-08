@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu · Sunday Crumb</title>
+<link rel="stylesheet" href="/fonts.css">
+<script src="/allergens.js"></script>
+<style>
+  :root {
+    --bg: #F8E1E7; --card: #FFF7F8; --ink: #4A2530; --muted: #6E4651; --accent: #A8405F;
+    --kicker: #8A3D58; --rule: #C9A86A; --dots: #D7A9B6; --out: #8F767D; --on-accent: #FFFFFF;
+    --head-font: 'Playfair Display', Georgia, 'DejaVu Serif', serif;
+    --body-font: 'Jost', 'Segoe UI', 'DejaVu Sans', system-ui, sans-serif;
+  }
+  body[data-theme="ivory"] { --bg: #FBF6EE; --card: #FFFDF9; --ink: #3E2A2F; --muted: #6B5A4E; --accent: #9B3F5E; --kicker: #7A5A22; --rule: #B8975A; --dots: #D9C49A; --out: #9A8C80; }
+  body[data-theme="chalk"] { --bg: #1F2925; --card: #26322D; --ink: #F4EFE6; --muted: #C9C2B5; --accent: #F2B8C6; --kicker: #E9C98B; --rule: #E9C98B; --dots: #5E6E66; --out: #8C948F; --on-accent: #1F2925; }
+  body[data-theme="blush"] { --bg: #FDF4F5; --card: #FFFFFF; --ink: #3F2A30; --muted: #6E5A60; --accent: #B76E79; --kicker: #A08050; --rule: #D4B483; --dots: #E8C9CF; --out: #A3959A; }
+  body[data-theme="noir"] { --bg: #FFFFFF; --card: #F4F4F4; --ink: #151515; --muted: #4A4A4A; --accent: #151515; --kicker: #4A4A4A; --rule: #151515; --dots: #BDBDBD; --out: #9A9A9A; --head-font: 'Playfair Display', Georgia, serif; }
+  body[data-theme="midnight"] { --bg: #1E2A44; --card: #26355A; --ink: #F6F0E4; --muted: #C8C2B4; --accent: #E2C27A; --kicker: #E9B8C6; --rule: #E2C27A; --dots: #4A5B80; --out: #8D93A3; --on-accent: #1E2A44; }
+  body[data-theme="white"] { --bg: #FFFFFF; --card: #F7F3F1; --ink: #222222; --muted: #555555; --accent: #A8405F; --kicker: #A8405F; --rule: #DDDDDD; --dots: #CCCCCC; --out: #999999; }
+  html, body { margin: 0; height: 100%; overflow: hidden; cursor: none; background: #000; }
+  #stage {
+    position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+    transform-origin: center center; box-sizing: border-box; padding: 40px 56px 30px;
+    background: var(--bg); color: var(--ink); font-family: var(--body-font);
+    display: flex; flex-direction: column; gap: 22px;
+  }
+  body.portrait #stage { width: 1080px; height: 1920px; padding: 56px 44px 36px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; border-bottom: 2px solid var(--rule); padding-bottom: 18px; }
+  body.portrait header { flex-direction: column; align-items: flex-start; }
+  .brand { font-family: var(--head-font); font-style: italic; font-weight: 600; font-size: 72px; line-height: 1.05; }
+  .tagline { margin-top: 8px; font-size: 20px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--kicker); }
+  .today { text-align: right; }
+  body.portrait .today { text-align: left; }
+  .today .fr { font-family: var(--head-font); font-style: italic; font-size: 42px; color: var(--accent); }
+  .today .date { font-size: 22px; color: var(--muted); }
+  #grid { flex: 1; min-height: 0; overflow: hidden; display: grid; gap: 22px; align-items: start; font-size: calc(26px * var(--fs, 1)); }
+  .col { display: flex; flex-direction: column; gap: .8em; }
+  .card { background: var(--card); border-radius: 22px; padding: .7em .85em .85em; display: flex; flex-direction: column; gap: .38em; }
+  .card h2 { margin: 0 0 .1em; font-family: var(--head-font); font-style: italic; font-weight: 500; font-size: 1.45em; color: var(--accent); }
+  .row { display: flex; align-items: baseline; gap: .4em; line-height: 1.25; }
+  .row .name { font-weight: 500; }
+  .row .dots { flex: 1; border-bottom: 2px dotted var(--dots); transform: translateY(-.25em); min-width: .6em; }
+  .desc { font-size: .72em; color: var(--muted); line-height: 1.3; margin-top: -.15em; }
+  .row.out { color: var(--out); }
+  .row.out .name { font-weight: 400; text-decoration: line-through; }
+  .row.out .dots { border: 0; }
+  .row.out .badge { font-family: var(--head-font); font-style: italic; color: var(--accent); font-size: .9em; }
+  /* Layout styles */
+  body[data-style="classic"] .card, body[data-style="bistro"] .card { background: none; border-radius: 0; }
+  body[data-style="classic"] .card { align-items: center; text-align: center; padding: .2em .6em .6em; }
+  body[data-style="classic"] .col + .col { border-left: 1px solid var(--rule); }
+  body[data-style="classic"] #grid { gap: 0; }
+  body[data-style="classic"] .row { flex-direction: column; align-items: center; gap: 0; }
+  body[data-style="classic"] .row .dots { display: none; }
+  body[data-style="classic"] .row .price { color: var(--kicker); font-size: .9em; }
+  body[data-style="classic"] .desc { text-align: center; margin-top: -.1em; }
+  body[data-style="classic"] .card h2 { font-size: 1.6em; }
+  body[data-style="bistro"] .card { padding: 0 0 .4em; }
+  body[data-style="bistro"] .card h2 { font-family: var(--body-font); font-style: normal; font-weight: 600; font-size: 1.02em; letter-spacing: .14em; text-transform: uppercase; border-bottom: 2px solid var(--rule); padding-bottom: .25em; margin-bottom: .25em; }
+  body[data-style="bistro"] .row .dots { border-bottom-color: transparent; }
+  body[data-style="bistro"] .row .price { font-weight: 600; color: var(--accent); }
+  #logo { width: 120px; height: 120px; flex: none; display: none; }
+  #logo.on { display: block; }
+  header .brandbox { display: flex; align-items: center; gap: 26px; }
+  body.logo-right #logo { order: 3; }
+  body.logo-right header .today { order: 2; }
+  #signup { display: none; align-items: center; gap: 14px; }
+  #signup.on { display: flex; }
+  #signup img { width: 104px; height: 104px; background: #fff; border-radius: 8px; padding: 4px; box-sizing: border-box; }
+  #signup span { font-size: 21px; max-width: 170px; line-height: 1.25; text-align: right; }
+  footer { align-items: flex-end; }
+  .kmark { display: inline-flex; align-items: center; justify-content: center; width: 1.15em; height: 1.15em; margin-left: .35em; border: 1.5px solid currentColor; border-radius: 50%; font-size: .52em; font-weight: 600; vertical-align: .3em; opacity: .75; }
+  .low-pill { display: inline-block; margin-left: .4em; padding: .05em .45em; border-radius: 999px; border: 1.5px solid var(--accent); color: var(--accent); font-size: .55em; font-weight: 600; vertical-align: .25em; white-space: nowrap; }
+  #kosher { display: none; margin-top: 6px; font-size: 19px; color: var(--muted); }
+  #kosher.on { display: block; }
+  #message { display: none; position: absolute; inset: 0; z-index: 4; background: var(--bg); flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 80px; box-sizing: border-box; text-align: center; }
+  #message.on { display: flex; }
+  #message img { width: 220px; height: 220px; }
+  #message .msg { font-family: var(--head-font); font-style: italic; font-size: 76px; line-height: 1.2; color: var(--ink); max-width: 1500px; white-space: pre-line; }
+  #message .shop { font-size: 26px; letter-spacing: .24em; text-transform: uppercase; color: var(--kicker); }
+  .als { display: inline-flex; gap: .12em; margin-left: .35em; vertical-align: -.08em; color: var(--muted); opacity: .8; }
+  .als .al-icon { width: .72em; height: .72em; }
+  .als .al-vegan { color: var(--accent); opacity: 1; }
+  #legend { display: none; flex-wrap: wrap; align-items: center; gap: 6px 22px; font-size: 18px; color: var(--muted); }
+  #legend.on { display: flex; }
+  #legend span { display: inline-flex; align-items: center; gap: 6px; }
+  #legend .al-icon { width: 20px; height: 20px; }
+  #legend .al-vegan { color: var(--accent); }
+  #announce { display: none; background: var(--accent); color: var(--on-accent); border-radius: 16px; padding: 14px 24px; font-size: 28px; font-weight: 500; text-align: center; }
+  #announce.on { display: block; }
+  footer { display: flex; justify-content: space-between; gap: 24px; font-size: 21px; color: var(--muted); }
+  body.portrait footer { flex-direction: column; gap: 6px; }
+  #qr { display: none; position: absolute; right: 40px; bottom: 40px; background: #fff; color: #222; border-radius: 20px; padding: 18px 18px 14px; box-shadow: 0 6px 30px rgba(0,0,0,.25); text-align: center; font-size: 20px; width: 300px; }
+  #qr.on { display: block; }
+  #qr img { width: 260px; height: 260px; display: block; margin: 0 auto 8px; }
+  #qr .url { font-size: 15px; color: #555; word-break: break-all; margin-top: 4px; }
+  .badge-pill { display: inline-block; margin-left: .4em; padding: .05em .45em; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: .55em; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; vertical-align: .25em; }
+  #qr .same { font-size: 17px; font-weight: 600; margin-top: 6px; }
+  #setup, #joined { display: none; position: absolute; inset: 0; background: var(--bg); z-index: 5; box-sizing: border-box; padding: 60px 70px; flex-direction: column; gap: 28px; color: var(--ink); }
+  #setup.on, #joined.on { display: flex; }
+  #setup h1, #joined h1 { margin: 0; font-family: var(--head-font); font-style: italic; font-weight: 600; font-size: 64px; line-height: 1.1; }
+  #setup .lead, #joined .lead { font-size: 30px; color: var(--muted); margin: 0; }
+  .steps { display: flex; gap: 40px; flex-wrap: wrap; }
+  .step { flex: 1; min-width: 420px; background: var(--card); border-radius: 24px; padding: 30px; display: flex; gap: 28px; align-items: center; }
+  .step img { width: 280px; height: 280px; background: #fff; border-radius: 14px; flex: none; }
+  .step h2 { margin: 0 0 12px; font-size: 34px; font-weight: 600; }
+  .step p { margin: 6px 0; font-size: 25px; line-height: 1.35; }
+  .step b { font-size: 30px; }
+  #joined .step { flex: none; align-self: flex-start; }
+  .setup-note { font-size: 22px; color: var(--muted); line-height: 1.4; }
+  .setup-error { font-size: 26px; background: var(--accent); color: var(--on-accent); border-radius: 14px; padding: 14px 22px; }
+  .connecting { font-size: 44px; margin-top: 40px; }
+  #offline { display: none; position: absolute; left: 40px; bottom: 40px; z-index: 4; background: #fff; color: #222; border-radius: 20px; padding: 16px; box-shadow: 0 6px 30px rgba(0,0,0,.25); width: 520px; gap: 16px; align-items: center; font-size: 19px; line-height: 1.35; }
+  #offline.on { display: flex; }
+  #offline img { width: 150px; height: 150px; flex: none; }
+  #blank { display: none; position: fixed; inset: 0; background: #000; z-index: 10; }
+  #blank.on { display: block; }
+  #empty { font-size: 34px; color: var(--muted); text-align: center; margin-top: 160px; display: none; }
+  .fade { animation: fade .5s ease; }
+  @keyframes fade { from { opacity: .35; } to { opacity: 1; } }
+</style>
+</head>
+<body data-theme="rose">
+<div id="stage">
+  <header>
+    <div class="brandbox">
+      <img id="logo" alt="">
+      <div>
+        <div class="brand" id="brand"></div>
+        <div class="tagline" id="tagline"></div>
+      </div>
+    </div>
+    <div class="today" id="todayBox">
+      <div class="fr">Today</div>
+      <div class="date" id="date"></div>
+      <div id="kosher"></div>
+    </div>
+  </header>
+  <main id="grid"></main>
+  <div id="empty">The menu is being prepared. See you soon!</div>
+  <div id="legend"></div>
+  <div id="announce"></div>
+  <footer>
+    <span id="footL"></span>
+    <span><span id="conn"></span><span id="footR"></span></span>
+    <div id="signup"><span id="signupText"></span><img id="signupImg" alt=""></div>
+  </footer>
+  <div id="qr"><img id="qrImg" alt=""><div>Scan to control the menu</div><div class="same" id="qrSame"></div><div class="url" id="qrUrl"></div></div>
+  <div id="offline"><img id="offImg" alt=""><div id="offText"></div></div>
+  <section id="message"><img id="msgLogo" alt=""><div class="msg" id="msgText"></div><div class="shop" id="msgShop"></div></section>
+  <section id="setup"></section>
+  <section id="joined"></section>
+</div>
+<div id="blank"></div>
+<script>
+(function () {
+  var CACHE = 'menu-board-cache';
+  var BADGES = { new: 'New', fav: 'Favorite', season: 'Seasonal' };
+  var CAPS = { auto: 2.2, large: 1.6, medium: 1.25, small: 1.0 };
+  var body = document.body, stage = document.getElementById('stage'), grid = document.getElementById('grid');
+  var state = null, phoneUrls = [], net = null, lastKey = '', margin = 0, rotate = 'none';
+  var joinedNonce = null, joinedTimer = null;
+  var qrNonce = null, qrTimer = null, loadedAt = Date.now();
+
+  function fitStage() {
+    var portrait = rotate !== 'none';
+    var w = portrait ? 1080 : 1920, h = portrait ? 1920 : 1080;
+    var boxW = portrait ? h : w, boxH = portrait ? w : h;  // on-screen footprint after rotating
+    var s = Math.min(window.innerWidth / boxW, window.innerHeight / boxH) * (1 - margin / 50);
+    var turn = rotate === 'cw' ? ' rotate(90deg)' : rotate === 'ccw' ? ' rotate(-90deg)' : '';
+    stage.style.transform = 'translate(-50%, -50%)' + turn + ' scale(' + s + ')';
+  }
+  window.addEventListener('resize', function () { fitStage(); if (state) render(true); });
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function setDate() {
+    document.getElementById('date').textContent =
+      new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  }
+
+  // Split categories into columns in menu order, balancing rows per column.
+  function partition(cats, ncols) {
+    var cost = function (c) { return c.items.length + 1.8 + c.items.filter(function (i) { return i.descShown; }).length * 0.6; };
+    var total = cats.reduce(function (a, c) { return a + cost(c); }, 0);
+    var cols = [], cur = [], curCost = 0, used = 0;
+    cats.forEach(function (c, idx) {
+      var left = ncols - cols.length;
+      var target = (total - used) / left;
+      if (cur.length && left > 1 && (curCost + cost(c) / 2 > target || cats.length - idx < left)) {
+        cols.push(cur); used += curCost; cur = []; curCost = 0;
+      }
+      cur.push(c); curCost += cost(c);
+    });
+    if (cur.length) cols.push(cur);
+    return cols;
+  }
+
+  var soldText = 'Sold out', lowText = 'Almost gone', trimCents = false;
+  function fmtPrice(p) { return trimCents ? String(p).replace(/\.00$/, '') : p; }
+  function nowMinutes() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+  function toMin(t) { var a = String(t).split(':'); return +a[0] * 60 + +a[1]; }
+  function catOpen(c) {
+    if (!c.from || !c.to) return true;
+    var m = nowMinutes(), f = toMin(c.from), t = toMin(c.to);
+    return f <= t ? (m >= f && m < t) : (m >= f || m < t);
+  }
+
+  function layout(cats, ncols, cap, money) {
+    var parts = partition(cats, ncols);
+    grid.innerHTML = '';
+    grid.style.gridTemplateColumns = 'repeat(' + Math.max(1, parts.length) + ', minmax(0, 1fr))';
+    parts.forEach(function (colCats) {
+      var col = el('div', 'col');
+      colCats.forEach(function (c) {
+        var card = el('section', 'card');
+        card.appendChild(el('h2', null, c.name));
+        c.items.forEach(function (i) {
+          var row = el('div', 'row' + (i.out ? ' out' : ''));
+          var nm = el('span', 'name', i.name);
+          if (i.kmark) nm.appendChild(el('span', 'kmark', i.kmark));
+          if (i.als && i.als.length) {
+            var box = el('span', 'als');
+            i.als.forEach(function (code) { var ic = window.allergenIcon && window.allergenIcon(code); if (ic) box.appendChild(ic); });
+            nm.appendChild(box);
+          }
+          if (i.badge && !i.out) nm.appendChild(el('span', 'badge-pill', BADGES[i.badge] || ''));
+          if (i.low && !i.out) nm.appendChild(el('span', 'low-pill', lowText));
+          row.appendChild(nm);
+          row.appendChild(el('span', 'dots'));
+          row.appendChild(i.out ? el('span', 'badge', soldText) : el('span', 'price', money + fmtPrice(i.price)));
+          card.appendChild(row);
+          if (i.descShown) card.appendChild(el('div', 'desc', i.desc));
+        });
+        col.appendChild(card);
+      });
+      grid.appendChild(col);
+    });
+    // Start at the size cap and shrink until nothing overflows or wraps.
+    var fs = cap;
+    var names = grid.querySelectorAll('.row .name');
+    var wraps = function () {
+      if (fs <= 0.8) return false;
+      var limit = 26 * fs * 1.25 * 1.5;
+      for (var k = 0; k < names.length; k++) if (names[k].offsetHeight > limit) return true;
+      return false;
+    };
+    grid.style.setProperty('--fs', fs);
+    while (fs > 0.55 && (grid.scrollHeight > grid.clientHeight + 1 || grid.scrollWidth > grid.clientWidth + 1 || wraps())) {
+      fs = Math.round((fs - 0.04) * 100) / 100;
+      grid.style.setProperty('--fs', fs);
+    }
+    return fs;
+  }
+
+  function showQr(seconds) {
+    if (!phoneUrls.length) return;
+    document.getElementById('qrImg').src = '/qr.svg?v=' + encodeURIComponent(phoneUrls[0]);
+    document.getElementById('qrUrl').textContent = phoneUrls[0];
+    document.getElementById('qrSame').textContent = net && net.ssid ? 'Phone must be on Wi-Fi: ' + net.ssid : 'Phone must be on the same Wi-Fi';
+    document.getElementById('qr').classList.add('on');
+    clearTimeout(qrTimer);
+    qrTimer = setTimeout(function () { document.getElementById('qr').classList.remove('on'); }, seconds * 1000);
+  }
+
+  function inSchedule(st) {
+    if (!st.scheduleOn) return false;
+    var now = new Date(), m = now.getHours() * 60 + now.getMinutes();
+    var p = function (t) { var a = t.split(':'); return +a[0] * 60 + +a[1]; };
+    var from = p(st.offFrom), to = p(st.offTo);
+    return from <= to ? (m >= from && m < to) : (m >= from || m < to);
+  }
+
+  function render(force) {
+    var s = state, st = s.settings || {};
+    document.getElementById('blank').classList.toggle('on', inSchedule(st));
+    setDate();
+    var timed = s.categories.some(function (c) { return c.from && c.to; });
+    var key = JSON.stringify([s, window.innerWidth, window.innerHeight, new Date().toDateString(), timed ? s.categories.map(catOpen) : 0]);
+    if (!force && key === lastKey) return;
+    lastKey = key;
+
+    body.setAttribute('data-theme', st.theme || 'rose');
+    body.setAttribute('data-style', st.style || 'cards');
+    var logo = document.getElementById('logo'), logoPos = st.logo || 'left';
+    logo.classList.toggle('on', logoPos !== 'off');
+    body.classList.toggle('logo-right', logoPos === 'right');
+    if (logoPos === 'right') document.querySelector('header').appendChild(logo);
+    else document.querySelector('.brandbox').insertBefore(logo, document.querySelector('.brandbox').firstChild);
+    var logoSrc = '/logo?v=' + (st.logoStamp || 0);
+    if (logo.getAttribute('src') !== logoSrc) logo.setAttribute('src', logoSrc);
+    var su = document.getElementById('signup');
+    su.classList.toggle('on', !!(st.signupOn && st.signupUrl));
+    document.getElementById('signupText').textContent = s.signupText || '';
+    var suSrc = '/qr.svg?for=signup&v=' + encodeURIComponent(st.signupUrl || '');
+    if (document.getElementById('signupImg').getAttribute('src') !== suSrc) document.getElementById('signupImg').setAttribute('src', suSrc);
+    if (st.accent) stage.style.setProperty('--accent', st.accent); else stage.style.removeProperty('--accent');
+    rotate = st.rotate || 'none';
+    margin = +st.margin || 0;
+    body.classList.toggle('portrait', rotate !== 'none');
+    fitStage();
+
+    document.getElementById('brand').textContent = s.shopName || '';
+    document.getElementById('tagline').textContent = s.tagline || '';
+    document.getElementById('date').style.display = st.showDate === false ? 'none' : '';
+    document.querySelector('#todayBox .fr').style.display = st.showDate === false ? 'none' : '';
+    document.getElementById('footL').textContent = s.footerLeft || '';
+    document.getElementById('footR').textContent = s.footerRight || '';
+    var ann = document.getElementById('announce');
+    ann.textContent = s.announcement || '';
+    ann.classList.toggle('on', !!(st.announceOn && s.announcement));
+
+    soldText = s.soldOutText || 'Sold out';
+    lowText = s.lowText || 'Almost gone';
+    trimCents = st.cents === 'trim';
+    var marks = st.kosherMarks !== false;
+    var anyMarks = marks && s.items.some(function (i) { return i.on && i.kosher; });
+    var kos = document.getElementById('kosher');
+    var kosText = st.kosherOn ? (s.kosherText || '') : '';
+    if (anyMarks) kosText += (kosText ? ' · ' : '') + 'D = dairy · P = parve';
+    kos.textContent = kosText;
+    kos.classList.toggle('on', !!kosText);
+    var msg = document.getElementById('message');
+    msg.classList.toggle('on', !!(st.messageOn && s.messageText));
+    document.getElementById('msgText').textContent = s.messageText || '';
+    document.getElementById('msgShop').textContent = s.shopName || '';
+    var ml = document.getElementById('msgLogo');
+    ml.style.display = st.logo === 'off' ? 'none' : '';
+    if (ml.getAttribute('src') !== '/logo?v=' + (st.logoStamp || 0)) ml.setAttribute('src', '/logo?v=' + (st.logoStamp || 0));
+
+    var showAls = !!st.allergensOn;
+    var hide = st.soldOut === 'hide';
+    var cats = s.categories.filter(catOpen).map(function (c) {
+      return { name: c.name, items: s.items.filter(function (i) {
+        return i.cat === c.id && i.on && !(i.out && hide);
+      }).map(function (i) {
+        return { als: showAls && !i.out ? (i.allergens || []) : [], name: i.name, price: i.price, out: i.out, low: i.low, kmark: marks && i.kosher ? (i.kosher === 'dairy' ? 'D' : 'P') : '', desc: i.desc, badge: i.badge, descShown: !!(i.desc && !i.out && st.showDesc !== false) };
+      }) };
+    }).filter(function (c) { return c.items.length; });
+
+    // Allergen key: only the symbols actually on screen, plus the note.
+    var legend = document.getElementById('legend');
+    legend.innerHTML = '';
+    var used = {};
+    cats.forEach(function (c) { c.items.forEach(function (i) { (i.als || []).forEach(function (code) { used[code] = true; }); }); });
+    var usedList = (window.ALLERGENS || []).filter(function (a) { return used[a.id]; });
+    if (showAls && st.allergenLegend !== false && (usedList.length || s.allergenNote)) {
+      usedList.forEach(function (a) {
+        var sp = el('span'); sp.appendChild(window.allergenIcon(a.id)); sp.appendChild(document.createTextNode(a.label)); legend.appendChild(sp);
+      });
+      if (s.allergenNote) legend.appendChild(el('span', null, s.allergenNote));
+      legend.classList.add('on');
+    } else legend.classList.remove('on');
+
+    document.getElementById('empty').style.display = cats.length ? 'none' : 'block';
+    if (!cats.length) grid.innerHTML = '';
+    var cap = CAPS[st.textSize] || CAPS.auto;
+    var money = st.dollar ? '$' : '';
+    var portrait = rotate !== 'none';
+    var choices = [];
+    if (st.columns && st.columns !== 'auto') choices = [+st.columns];
+    else for (var n = 1; n <= (portrait ? 3 : 5); n++) if (n <= Math.max(1, cats.length) && (portrait || n >= 2 || cats.length === 1)) choices.push(n);
+    var best = null;
+    choices.forEach(function (n) {
+      var f = layout(cats, n, cap, money);
+      if (!best || f > best.fs + 0.001) best = { n: n, fs: f };
+    });
+    if (best && best.n !== choices[choices.length - 1]) layout(cats, best.n, cap, money);
+    grid.classList.remove('fade'); void grid.offsetWidth; grid.classList.add('fade');
+
+    if (qrNonce !== null && st.qrNonce !== qrNonce) showQr(120);
+    qrNonce = st.qrNonce;
+  }
+
+  function img(src) { var i = el('img'); i.src = src; i.alt = ''; return i; }
+
+  function renderNet() {
+    var setup = document.getElementById('setup'), off = document.getElementById('offline');
+    var n = net || {};
+    var stamp = '&v=' + encodeURIComponent((n.hotspotSsid || '') + (phoneUrls[0] || ''));
+    var showSetup = n.managed && !n.everConnected && (n.mode === 'hotspot' || n.mode === 'connecting');
+    setup.classList.toggle('on', !!showSetup);
+    if (showSetup) {
+      setup.innerHTML = '';
+      setup.appendChild(el('h1', null, 'Welcome! Let\u2019s connect the menu board to Wi-Fi.'));
+      if (n.mode === 'connecting') {
+        setup.appendChild(el('p', 'connecting', 'Connecting to ' + (n.joining || 'Wi-Fi') + '\u2026 this can take a minute.'));
+      } else {
+        setup.appendChild(el('p', 'lead', 'You\u2019ll need a phone. This takes about a minute.'));
+        if (n.error) setup.appendChild(el('div', 'setup-error', n.error + ' Try again: join the setup Wi-Fi and scan step 2.'));
+        if (n.hotspotError) setup.appendChild(el('div', 'setup-error', 'This board couldn\u2019t start its setup Wi-Fi (' + n.hotspotError + '). Use a cable or a keyboard (see below).'));
+        var s1 = el('div', 'step'); s1.appendChild(img('/qr.svg?for=wifi' + stamp));
+        var t1 = el('div'); t1.appendChild(el('h2', null, '1. Scan to join the setup Wi-Fi'));
+        t1.appendChild(el('p', null, 'Network: ')); t1.lastChild.appendChild(el('b', null, n.hotspotSsid || ''));
+        t1.appendChild(el('p', null, 'Password: ')); t1.lastChild.appendChild(el('b', null, n.hotspotPass || ''));
+        s1.appendChild(t1);
+        var s2 = el('div', 'step'); s2.appendChild(img('/qr.svg?for=setup' + stamp));
+        var t2 = el('div'); t2.appendChild(el('h2', null, '2. Scan to choose your shop\u2019s Wi-Fi'));
+        t2.appendChild(el('p', null, 'Then type its password. Or open:'));
+        t2.appendChild(el('p', null, '')); t2.lastChild.appendChild(el('b', null, (n.setupUrl || '').replace('http://', '')));
+        s2.appendChild(t2);
+        var steps = el('div', 'steps'); steps.appendChild(s1); steps.appendChild(s2);
+        setup.appendChild(steps);
+        setup.appendChild(el('p', 'setup-note', 'Using a network cable instead? Plug it into the board and this screen goes away by itself. No phone handy? Plug in a keyboard, press Ctrl+Alt+F2, log in and type: sudo nmtui'));
+      }
+    }
+    var showOff = n.managed && n.everConnected && n.mode === 'hotspot';
+    off.classList.toggle('on', !!showOff);
+    if (showSetup || showOff) document.getElementById('qr').classList.remove('on');  // that code wouldn't work right now
+    if (showOff) {
+      document.getElementById('offImg').src = '/qr.svg?for=wifi' + stamp;
+      document.getElementById('offText').textContent = 'The menu board lost its Wi-Fi. To use the phone controls, scan to join "' + n.hotspotSsid + '" (password ' + n.hotspotPass + '), then open ' + (n.setupUrl || '').replace('http://', '').replace('/setup', '/control') + '. To fix the Wi-Fi, open ' + (n.setupUrl || '').replace('http://', '') + '.';
+    }
+    // Just joined a network: show the phone QR big, with the network name.
+    if (joinedNonce !== null && n.joinedNonce !== joinedNonce) {
+      var j = document.getElementById('joined');
+      j.innerHTML = '';
+      j.appendChild(el('h1', null, 'Connected to ' + (n.joinedSsid || 'Wi-Fi') + '!'));
+      j.appendChild(el('p', 'lead', 'Switch your phone back to the \u201c' + (n.joinedSsid || 'same') + '\u201d Wi-Fi, then scan this code to open the menu controls. Tip: add it to your home screen.'));
+      var st = el('div', 'step'); st.style.maxWidth = '1100px';
+      st.appendChild(img('/qr.svg?for=phone' + stamp));
+      var tt = el('div'); tt.appendChild(el('h2', null, 'Scan to control the menu'));
+      tt.appendChild(el('p', null, 'Phone must be on Wi-Fi: ')); tt.lastChild.appendChild(el('b', null, n.joinedSsid || ''));
+      tt.appendChild(el('p', null, phoneUrls[0] || ''));
+      tt.appendChild(el('p', 'setup-note', 'This screen closes in 5 minutes, or when you open the controls. You can show this code again from Settings on the phone.'));
+      st.appendChild(tt);
+      j.appendChild(st);
+      j.classList.add('on');
+      clearTimeout(joinedTimer);
+      joinedTimer = setTimeout(function () { j.classList.remove('on'); }, 300000);
+    }
+    if (n.joinedNonce != null) joinedNonce = n.joinedNonce;
+  }
+
+  function receive(data) {
+    state = data.state;
+    if (data.phoneUrls) phoneUrls = data.phoneUrls;
+    if (data.net) {
+      // A phone opening the controls dismisses the "connected" screen.
+      if (net && data.net.controlsOpened !== net.controlsOpened) document.getElementById('joined').classList.remove('on');
+      net = data.net;
+      renderNet();
+    }
+    try { localStorage.setItem(CACHE, JSON.stringify(data)); } catch (e) {}
+    render();
+  }
+
+  // Show the last menu right away, even if the server is unreachable.
+  try { var cached = localStorage.getItem(CACHE); if (cached) { var d = JSON.parse(cached); state = d.state; phoneUrls = d.phoneUrls || []; qrNonce = null; render(); } } catch (e) {}
+
+  var conn = document.getElementById('conn'), downTimer = null, firstLive = true;
+  var es = new EventSource('/api/events');
+  es.onmessage = function (ev) {
+    clearTimeout(downTimer); downTimer = null; conn.textContent = '';
+    try {
+      var data = JSON.parse(ev.data);
+      if (firstLive) { qrNonce = (data.state.settings || {}).qrNonce; }
+      receive(data);
+      if (firstLive) {
+        firstLive = false;
+        if ((data.state.settings || {}).qrOnStart !== false && Date.now() - loadedAt < 60000) showQr(90);
+      }
+    } catch (e) {}
+  };
+  es.onerror = function () {
+    if (!downTimer) downTimer = setTimeout(function () { conn.textContent = '· '; }, 15000);
+  };
+  // Keep the date and the off-hours schedule current.
+  setInterval(function () { if (state) render(); }, 30000);
+  // Refresh the page once a night (around 3:30) to keep the browser fresh, only if the server answers.
+  setInterval(function () {
+    var d = new Date();
+    if (d.getHours() === 3 && d.getMinutes() === 30) {
+      fetch('/api/state', { cache: 'no-store' }).then(function (r) { if (r.ok) location.reload(); }).catch(function () {});
+    }
+  }, 60000);
+})();
+</script>
+</body>
+</html>
