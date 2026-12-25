@@ -22,7 +22,7 @@ A small bakery took down its printed menu signs because the menu changed too oft
 
 ## Use cases
 
-- **Bakery or cafe:** tick off the day's bake in the morning, then tap items as they sell out. Sold-out items come back at midnight on their own.
+- **Bakery or cafe:** check off the day's bake in the morning, then tap items as they sell out. Sold-out items come back at midnight on their own.
 - **Coffee cart or farmers market stand:** a small board behind a portable screen, set up from the TV's own Wi-Fi QR codes.
 - **Food truck:** today's specials and prices in the window, with section hours (for example lunch from 11 to 3).
 - **Office or school cafeteria:** a weekly menu that staff update from a phone without IT, plus allergen symbols.
@@ -53,7 +53,7 @@ No accounts, no cloud, no monthly cost, and it keeps working if the internet goe
 ## What the phone can do
 
 - **Service:** tap an item to mark it sold out (the TV wording is up to you), tap again to bring it back. Switch to "Tap = few left" to tag items that are almost gone. Undo shows for 5 seconds.
-- **Today:** tick what's in the case this morning, or use "Bring back sold-out", "Everything on" and "Clear all".
+- **Today:** check what's in the case this morning, or use "Bring back sold-out", "Everything on" and "Clear all".
 - **Items:** change names, prices and short descriptions; add a label (New, Favorite, Seasonal) or a kosher D/P mark; set hours for a section (for example Lunch 11:00 to 15:00); add, delete and reorder items; add, rename, reorder and delete categories.
 - **Settings:**
   - Look: seven themes (Rose, Blush, Ivory, Noir, Midnight, Chalk, White), three layouts (Cards, Classic, Bistro), your own accent color, text size, number of columns, cross out or hide sold-out items, show or hide descriptions, the date and "$" signs.
@@ -87,7 +87,7 @@ Open `USER-GUIDE.html` in this folder, or `http://<board address>:8080/guide` fr
 
 ## Windows PC
 
-1. Install Python from python.org (tick "Add python.exe to PATH").
+1. Install Python from python.org (check "Add python.exe to PATH").
 2. Unzip this folder and double-click `start-windows.bat`. Keep the window open. It shows the phone address and a QR code.
 3. If Windows Firewall asks about Python, allow it on Private networks.
 4. Scan the QR code with the phone (or type the address), then Add to Home Screen.
